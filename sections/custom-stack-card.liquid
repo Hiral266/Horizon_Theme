@@ -1,0 +1,216 @@
+<section class="c-hotels">
+  <h1 class="c-hotels__title">
+    {{ section.settings.title }}
+  </h1>
+
+  <ul class="c-hotels__list">
+    {% for product in collections[section.settings.collection].products limit: section.settings.products_limit %}
+      <article class="c-hotels__item">
+        
+        <figure class="c-hotels__item-figure">
+          {% if product.featured_image %}
+            <img
+              src="{{ product.featured_image | image_url: width: 900 }}"
+              alt="{{ product.title | escape }}">
+          {% endif %}
+        </figure>
+
+        <div class="c-hotels__item-info">
+          <h2 class="c-hotels__item-title">
+            {{ product.title }}
+          </h2>
+
+          <p class="c-hotels__item-subtitle">
+            {{ product.price | money }}
+          </p>
+
+          <p class="c-hotels__item-excerpt">
+            {{ product.description | strip_html | truncate: 180 }}
+          </p>
+
+          <a href="{{ product.url }}" class="c-hotels__item-link">
+            Shop Now
+          </a>
+        </div>
+
+      </article>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section-2">
+<style>
+@import url("https://fonts.googleapis.com/css?family=Playfair+Display:400,400i,700,700i,900,900i");
+@import url("https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i");
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+:root {
+  --font-text: "Open Sans", sans-serif;
+  --color-light: #fff;
+  --color-dark: #202330;
+  --color-brand: #ffeba7;
+  --info-size: 35vh;
+}
+
+body {
+  font-family: var(--font-text);
+  line-height: 1.6;
+  background-color: var(--color-dark);
+}
+
+.section-2 {
+  width: min(1200px, 90%);
+  margin: 40px auto 0;
+  padding: 20px 0;
+  line-height: 2;
+  color: var(--color-light);
+}
+
+.c-hotels {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+}
+
+.c-hotels__title {
+  width: min(1200px, 100%);
+  padding: 64px 20px;
+  color: var(--color-light);
+  text-align: center;
+  font-size: 44px;
+  color: var(--color-brand);
+}
+
+.c-hotels__list {
+  display: grid;
+  grid-gap: 40px;
+}
+
+.c-hotels__item {
+  position: sticky;
+  top: 50px;
+  right: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 200px auto;
+  border: 1px solid var(--color-dark);
+}
+@media (min-width: 768px) {
+  .c-hotels__item {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: minmax(400px, 70vh);
+  }
+}
+.c-hotels__item:not(.c-hotels__item:last-child) {
+  view-timeline-name: --card;
+  view-timeline-axis: block;
+  animation-timeline: --card;
+  animation-name: in-n-out;
+  animation-range: entry 90% cover 50%;
+  animation-fill-mode: both;
+}
+.c-hotels__item-figure {
+  grid-column: 1/-1;
+  grid-row: 1/2;
+}
+@media (min-width: 768px) {
+  .c-hotels__item-figure {
+    grid-column: 1/2;
+    grid-row: 1/-1;
+  }
+}
+.c-hotels__item-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.c-hotels__item-info {
+  grid-column: 1/-1;
+  grid-row: 2/-1;
+  height: 100%;
+  display: grid;
+  align-content: center;
+  padding: 40px;
+  background-color: var(--color-light);
+}
+@media (min-width: 768px) {
+  .c-hotels__item-info {
+    grid-column: 2/-1;
+    grid-row: 1/-1;
+  }
+}
+.c-hotels__item-title {
+  font-size: 36px;
+  font-weight: bold;
+}
+.c-hotels__item-subtitle {
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.c-hotels__item-excerpt {
+  margin-bottom: 24px;
+}
+.c-hotels__item-link {
+  width: max-content;
+  padding: 12px 24px;
+  text-decoration: none;
+  border: 1px solid var(--color-dark);
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  transition: all 0.5s ease-in-out;
+}
+.c-hotels__item-link:hover {
+  background-color: var(--color-dark);
+  color: var(--color-light);
+}
+
+@keyframes in-n-out {
+  0%, 75% {
+    scale: 100%;
+  }
+  100% {
+    scale: 85%;
+  }
+}
+</style>
+</section>
+
+{% schema %}
+{
+  "name": "Stacked Product Cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Featured Products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "label": "Number of products",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stacked Product Cards"
+    }
+  ]
+}
+{% endschema %}

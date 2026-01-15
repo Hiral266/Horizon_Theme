@@ -1,0 +1,21 @@
+<h1>{{ section.settings.section_title }}</h1>
+
+{% schema %}
+{
+  "name": "Product Bottom Section",
+     "settings": [
+		{
+			"type": "text",
+			"id": "section_title",
+			"label": "Section Title",
+			"default": "What Our Clients Say"
+		}
+		
+	],
+  "presets": [
+    {
+      "name": "Product Bottom Section"
+    }
+  ]
+}
+{% endschema %}

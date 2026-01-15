@@ -1,0 +1,175 @@
+<section class="custom-testimonial">
+  <div class="testimonial mySwiper">
+    <div class="testi-content swiper-wrapper">
+      {% for block in section.blocks %}
+        <div class="slide swiper-slide" {{ block.shopify_attributes }}>
+          {% if block.settings.image %}
+            <img
+              src="{{ block.settings.image | image_url: width: 200 }}"
+              alt="{{ block.settings.name | escape }}"
+              class="image"
+            >
+          {% endif %}
+
+          <p>{{ block.settings.content }}</p>
+
+          <i class="quote-icon">“</i>
+
+          <div class="details">
+            <span class="name">{{ block.settings.name }}</span>
+            <span class="job">{{ block.settings.job }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="swiper-button-next nav-btn"></div>
+    <div class="swiper-button-prev nav-btn"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+<style>
+.custom-testimonial {
+  background-color: #e3f2fd;
+  padding: 80px 20px;
+}
+
+.custom-testimonial .testimonial {
+  max-width: 900px;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.custom-testimonial .image {
+  height: 170px;
+  width: 170px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.custom-testimonial .slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  row-gap: 30px;
+}
+
+.custom-testimonial .slide p {
+  text-align: center;
+  padding: 0 160px;
+  font-size: 14px;
+  color: #333;
+}
+
+.custom-testimonial .quote-icon {
+  font-size: 30px;
+  color: #4070f4;
+}
+
+.custom-testimonial .details {
+  text-align: center;
+}
+
+.custom-testimonial .name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.custom-testimonial .job {
+  font-size: 12px;
+  color: #555;
+}
+
+.custom-testimonial .nav-btn {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.custom-testimonial .details {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #333;
+}
+.custom-testimonial .nav-btn::after {
+  font-size: 18px;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .custom-testimonial .slide p {
+    padding: 0 20px;
+  }
+  .custom-testimonial .nav-btn {
+    display: none;
+  }
+}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  new Swiper(".mySwiper", {
+    slidesPerView: 1,
+    loop: true,
+    grabCursor: true,
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev"
+    }
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Custom Testimonial",
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Customer Image"
+        },
+        {
+          "type": "textarea",
+          "id": "content",
+          "label": "Testimonial Text",
+          "default": "This is a testimonial text."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "John Doe"
+        },
+        {
+          "type": "text",
+          "id": "job",
+          "label": "Job Title",
+          "default": "Customer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Testimonial",
+      "category": "Testimonials"
+    }
+  ]
+}
+{% endschema %}

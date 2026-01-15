@@ -1,0 +1,72 @@
+
+
+{% if section.settings.enable_breadcrumbs and request.page_type != 'index' %}
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+
+    {% if template.name == 'collection' and collection %}
+      <span>/</span>
+      <span>{{ collection.title }}</span>
+
+    {% elsif template.name == 'product' %}
+      {% if collection %}
+        <span>/</span>
+        <a href="{{ collection.url }}">{{ collection.title }}</a>
+      {% endif %}
+      <span>/</span>
+      <span>{{ product.title }}</span>
+
+    {% elsif template.name == 'page' %}
+      <span>/</span>
+      <span>{{ page.title }}</span>
+
+    {% elsif template.name == 'blog' %}
+      <span>/</span>
+      <span>{{ blog.title }}</span>
+
+    {% elsif template.name == 'article' %}
+      <span>/</span>
+      <a href="{{ blog.url }}">{{ blog.title }}</a>
+      <span>/</span>
+      <span>{{ article.title }}</span>
+    {% endif %}
+  </nav>
+{% endif %}
+
+<style>
+.breadcrumbs {
+  font-size: 13px;
+  padding: 12px 20px;
+  background: #f7f7f7;
+}
+.breadcrumbs a {
+  color: #555;
+  text-decoration: none;
+}
+.breadcrumbs span {
+  color: #777;
+}
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Breadcrumbs",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_breadcrumbs",
+      "label": "Enable breadcrumbs",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Breadcrumbs",
+      "category": "Layout"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,60 @@
+<div class="custom-feature">
+    {% if section.settings.feature_title != blank %}
+        <h2>{{ section.settings.feature_title }}</h2>
+    {% endif %} 
+    {% if section.settings.feature_ares != blank %}
+        <p>{{ section.settings.feature_ares }}</p>
+    {% endif %} 
+     {% if section.settings.button_label != blank %}
+      <a href="{{ section.settings.button_link }}" class="btn">
+        {{ section.settings.button_label }}
+      </a>
+    {% endif %}
+</div>
+{% stylesheet %}
+    .custom-feature {
+        border:2px solid #fff000;
+        padding: 10px;
+        margin: 0 20px;
+    }
+{% endstylesheet %}
+{% schema %}
+{
+    "name": "Custom Feature",
+    "tag": "section",
+    "class": "section custom-feature-section",
+    "settings": [
+        {
+            "type": "text",
+            "id": "feature_title",
+            "default": "Title Here",
+            "label": "Feature Title"
+        },
+        {
+            "type": "textarea",
+            "id": "feature_ares",
+            "label": "Feature Textarea",
+            "default": "Content Here",
+            "info": "textarea here",
+            "placeholder": "blank box"
+        },
+        {
+            "type": "text",
+            "id": "button_label",
+            "default": "Click Here",
+            "label": "Button label"
+        },
+        {
+            "type": "url",
+            "id": "button_link",
+            "label": "Button link"
+        }
+    ],
+    "presets": [
+        {
+            "name" : "Custom Feature",
+            "category": "Custom"
+        }
+    ]
+}
+{% endschema %}

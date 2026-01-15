@@ -1,0 +1,154 @@
+{% if section.settings.enable %}
+<div class="announcement-bar">
+  <div class="announcement-inner">
+
+    <!-- LEFT -->
+    <div class="announcement-left">
+        {% if section.settings.facebook != blank %}
+            <a href="{{ section.settings.facebook }}" target="_blank" aria-label="Facebook">
+            {% render 'icon-facebook' %}
+            </a>
+        {% endif %}
+
+        {% if section.settings.instagram != blank %}
+            <a href="{{ section.settings.instagram }}" target="_blank" aria-label="Instagram">
+            {% render 'icon-instagram' %}
+            </a>
+        {% endif %}
+
+        {% if section.settings.youtube != blank %}
+            <a href="{{ section.settings.youtube }}" target="_blank" aria-label="YouTube">
+            {% render 'icon-youtube' %}
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- CENTER -->
+    <div class="announcement-center">
+      {% if section.settings.texturl != blank %}
+        <a href="{{ section.settings.texturl }}">{{ section.settings.text }}</a>
+      {% else %}
+        {{ section.settings.text }}
+      {% endif %}
+    </div>
+
+    <!-- RIGHT -->
+    <div class="announcement-right">
+      {% if section.settings.faq_url != blank %}
+        <a href="{{ section.settings.faq_url }}">FAQs</a>
+      {% endif %}
+      {% if section.settings.contact_url != blank %}
+        <a href="{{ section.settings.contact_url }}">Contact us</a>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endif %}
+
+<style>
+.announcement-bar {
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+}
+
+.announcement-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px;
+}
+
+.announcement-inner a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 10px;
+  font-size: 13px;
+}
+
+.announcement-center {
+  text-align: center;
+  flex: 1;
+}
+
+.announcement-left,
+.announcement-right {
+  display: flex;
+  align-items: center;
+}
+.announcement-left a svg {
+  width: 14px;
+  height: 14px;
+  fill: #fff;
+}
+
+.announcement-left a {
+  margin-right: 12px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .announcement-left,
+  .announcement-right {
+    display: none;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Custom Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable",
+      "label": "Enable announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Center text",
+      "default": "Welcome to our store"
+    },
+    {
+      "type": "url",
+      "id": "texturl",
+       "label": "Center text link (optional)"
+    },
+    {
+      "type": "url",
+      "id": "facebook",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "youtube",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "url",
+      "id": "faq_url",
+      "label": "FAQ page link"
+    },
+    {
+      "type": "url",
+      "id": "contact_url",
+      "label": "Contact page link"
+    }
+  ], 
+  "presets": [
+    {
+      "name": "Custom Announcement Bar",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}
