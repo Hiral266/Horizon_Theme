@@ -1,0 +1,25 @@
+<h1>Custom Product Template</h1>
+{% schema %}
+{
+  "name": "Main Product",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_heading",
+      "label": "Custom Heading",
+      "default": "Welcome to Our Product Page"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_description",
+      "label": "Custom Description",
+      "default": "This is a custom description for the product page."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main Product"
+    }
+  ]
+}
+{% endschema %}

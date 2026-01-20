@@ -1,21 +1,23 @@
 <!-- sections/custom-banner.liquid -->
 <h1>{{ section.settings.heading }}</h1>
+
 {% schema %}
-  {
-    "name": "Custom Banner",
-    "class": "section"
-    "settings": [
-      {
-        "type": "text",
-        "id": "heading",
-        "default": "Welcome to Our Store",
-        "label": "Heading"
-      }
-    ],
-     "presets": [
-      { "name": "Custom Banner",
-        "category": "Custom"
-      }
-      ]
-  }
+{
+  "name": "Custom Banner",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Welcome to Our Store"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Banner",
+      "category": "Custom"
+    }
+  ]
+}
 {% endschema %}

@@ -279,10 +279,67 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "custom_product_nav_M9eAVX": {
+      "type": "custom-product-nav",
+      "name": "Custom Product Navigation",
+      "settings": {}
+    },
+    "main_custom_product_xJ8ph4": {
+      "type": "main-custom-product",
+      "name": "Main Product",
+      "settings": {
+        "custom_heading": "Welcome to Our Product Page",
+        "custom_description": "This is a custom description for the product page."
+      }
+    },
+    "custom_slider_icxU8e": {
+      "type": "custom-slider",
+      "blocks": {
+        "slide_mbwhQC": {
+          "type": "slide",
+          "settings": {
+            "title": "Designers",
+            "description": "Tools that work like you do.",
+            "button_text": "Details",
+            "button_link": ""
+          }
+        },
+        "slide_mwCVz3": {
+          "type": "slide",
+          "settings": {
+            "title": "Designers",
+            "description": "Tools that work like you do.",
+            "button_text": "Details",
+            "button_link": ""
+          }
+        },
+        "slide_M47HTt": {
+          "type": "slide",
+          "settings": {
+            "title": "Designers",
+            "description": "Tools that work like you do.",
+            "button_text": "Details",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_mbwhQC",
+        "slide_mwCVz3",
+        "slide_M47HTt"
+      ],
+      "name": "Custom Slider",
+      "settings": {
+        "header_1": "Boost your professional workflow and productivity"
+      }
     }
   },
   "order": [
     "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "product_list_fa6P9H",
+    "custom_product_nav_M9eAVX",
+    "main_custom_product_xJ8ph4",
+    "custom_slider_icxU8e"
   ]
 }
